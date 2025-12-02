@@ -1,0 +1,13 @@
+[Unit]
+Description=Test Service Monitoring
+After=network-online.target test.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/monitor_test.sh
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
